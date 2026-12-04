@@ -59,7 +59,7 @@ export class Frame {
     const rows = Array.from({ length: this.height }, (_, y) => elements.Text({
       wrap: 'truncate-end', children: this.runs(y).map(r => elements.Text({
         children: r.text, color: r.style.fg, backgroundColor: r.style.bg,
-        bold: r.style.bold, underline: r.style.underline, inverse: r.style.inverse,
+        ...(r.style.bold ? { weight: 'semibold' as const } : {}), underline: r.style.underline, inverse: r.style.inverse,
       })),
     }));
     return elements.Box({ flexDirection: 'column', width: this.width, height: this.height, children: rows });
